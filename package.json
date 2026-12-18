@@ -1,0 +1,29 @@
+{
+  "name": "seconde-vie-fashion",
+  "version": "1.0.0",
+  "description": "Boutique e-commerce de vêtements d'occasion pour femmes, hommes et enfants",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "fashion",
+    "secondhand"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "multer": "^1.4.5-lts.1",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

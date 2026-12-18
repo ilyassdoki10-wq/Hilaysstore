@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seconde Vie Fashion - Vêtements d'Occasion Premium</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1 class="logo">🌿 Seconde Vie Fashion</h1>
+                <p class="tagline">Mode d'occasion, nouvelle vie</p>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">Accueil</a>
+                <a href="#shop" class="nav-link">Boutique</a>
+                <a href="#" class="nav-link">À propos</a>
+                <a href="#" class="nav-link" onclick="toggleAuth()">👤 Compte</a>
+                <a href="#cart" class="nav-link cart-link">🛒 Panier <span class="cart-count">0</span></a>
+                <a href="/admin/login" class="nav-link admin-btn">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modal Authentification -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal-content auth-modal">
+            <button class="close-btn" onclick="toggleAuth()">✕</button>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Connexion</button>
+                <button class="tab-btn" data-tab="register">Inscription</button>
+            </div>
+
+            <div id="loginTab" class="tab-content active">
+                <h2>Connexion</h2>
+                <form id="loginForm">
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Mot de passe" required>
+                    <button type="submit" class="btn btn-primary">Se connecter</button>
+                </form>
+            </div>
+
+            <div id="registerTab" class="tab-content">
+                <h2>Créer un compte</h2>
+                <form id="registerForm">
+                    <input type="text" placeholder="Nom complet" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Téléphone" required>
+                    <input type="password" placeholder="Mot de passe" required>
+                    <button type="submit" class="btn btn-primary">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Redécouvrez la Mode</h2>
+            <p>Vêtements de qualité, prix accessibles, impact écologique positif</p>
+            <div class="hero-cta">
+                <button class="btn btn-primary btn-large" onclick="document.getElementById('shop').scrollIntoView()">Commencer</button>
+                <a href="https://wa.me/212600000000" class="btn btn-secondary btn-large" target="_blank">📱 WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Avantages -->
+    <section class="benefits">
+        <div class="container">
+            <div class="benefit-card">
+                <div class="benefit-icon">♻️</div>
+                <h3>Éco-Responsable</h3>
+                <p>Réduisez votre empreinte carbone en achetant d'occasion</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Prix Réduits</h3>
+                <p>Jusqu'à 70% moins cher que le prix neuf</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">✨</div>
+                <h3>Qualité Garantie</h3>
+                <p>Tous les articles sont contrôlés avant la vente</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🚚</div>
+                <h3>Livraison Rapide</h3>
+                <p>Partout au Maroc, frais de livraison : 35 DH</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Boutique -->
+    <section id="shop" class="shop">
+        <div class="container">
+            <h2>Notre Boutique</h2>
+
+            <!-- Filtres -->
+            <div class="filters">
+                <select id="genderFilter" onchange="applyFilters()">
+                    <option value="">Tous les genres</option>
+                    <option value="femme">Femme</option>
+                    <option value="homme">Homme</option>
+                    <option value="enfant">Enfant</option>
+                </select>
+
+                <select id="categoryFilter" onchange="applyFilters()">
+                    <option value="">Toutes les catégories</option>
+                </select>
+
+                <input type="text" id="searchInput" placeholder="Rechercher..." onkeyup="applyFilters()">
+
+                <select id="sortFilter" onchange="applyFilters()">
+                    <option value="">Trier par</option>
+                    <option value="price_asc">Prix croissant</option>
+                    <option value="price_desc">Prix décroissant</option>
+                    <option value="newest">Les plus récents</option>
+                </select>
+
+                <button class="btn btn-secondary" onclick="resetFilters()">Réinitialiser</button>
+            </div>
+
+            <!-- Grille produits -->
+            <div id="productGrid" class="product-grid">
+                <!-- Les produits seront chargés ici -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Produit -->
+    <div id="productModal" class="modal hidden">
+        <div class="modal-content product-modal">
+            <button class="close-btn" onclick="closeProductModal()">✕</button>
+            <div class="product-detail">
+                <img id="productImage" src="" alt="Produit" class="product-image-large">
+                <div class="product-info">
+                    <h2 id="productName"></h2>
+                    <div class="product-rating">⭐⭐⭐⭐⭐</div>
+
+                    <div class="product-price">
+                        <span id="productPrice" class="price-current"></span>
+                        <span id="productOldPrice" class="price-old"></span>
+                    </div>
+
+                    <div class="product-details">
+                        <p><strong>Condition :</strong> <span id="productCondition"></span></p>
+                        <p><strong>Marque :</strong> <span id="productBrand"></span></p>
+                        <p><strong>Taille :</strong> <span id="productSize"></span></p>
+                        <p><strong>Couleur :</strong> <span id="productColor"></span></p>
+                    </div>
+
+                    <p id="productDescription" class="product-description"></p>
+
+                    <div class="quantity-selector">
+                        <button onclick="decreaseQuantity()">−</button>
+                        <input type="number" id="quantityInput" value="1" min="1">
+                        <button onclick="increaseQuantity()">+</button>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="addToCart()">Ajouter au panier</button>
+                    <a href="https://wa.me/212600000000" class="btn btn-secondary btn-block" target="_blank">Contacter sur WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panier Drawer -->
+    <div id="cartDrawer" class="drawer hidden">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h2>Votre Panier</h2>
+                <button class="close-btn" onclick="closeCart()">✕</button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <!-- Les articles du panier seront chargés ici -->
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Sous-total :</span>
+                    <span id="subtotal">0 MAD</span>
+                </div>
+                <div class="summary-row">
+                    <span>Livraison :</span>
+                    <span id="shipping">0 MAD</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total :</span>
+                    <span id="total">0 MAD</span>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="goToCheckout()">Commander</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal hidden">
+        <div class="modal-content checkout-modal">
+            <button class="close-btn" onclick="closeCheckout()">✕</button>
+            <h2>Finaliser la commande</h2>
+
+            <form id="checkoutForm">
+                <div class="form-section">
+                    <h3>Informations de livraison</h3>
+
+                    <label>Ville :</label>
+                    <select name="delivery_city" required>
+                        <option value="">Sélectionnez une ville</option>
+                        <option value="Casablanca">Casablanca</option>
+                        <option value="Rabat">Rabat</option>
+                        <option value="Fès">Fès</option>
+                        <option value="Marrakech">Marrakech</option>
+                        <option value="Agadir">Agadir</option>
+                        <option value="Tanger">Tanger</option>
+                        <option value="Meknes">Meknes</option>
+                        <option value="Autre">Autre ville</option>
+                    </select>
+
+                    <label>Adresse complète :</label>
+                    <input type="text" name="delivery_address" placeholder="Rue, numéro, quartier..." required>
+                </div>
+
+                <div class="form-section">
+                    <h3>Mode de livraison</h3>
+
+                    <label class="radio-label">
+                        <input type="radio" name="delivery_method" value="delivery" checked onchange="updateShipping()">
+                        Livraison à domicile (35 MAD) - Gratuit à partir de 500 MAD
+                    </label>
+
+                    <label class="radio-label">
+                        <input type="radio" name="delivery_method" value="pickup" onchange="updateShipping()">
+                        Retrait en magasin (Gratuit)
+                    </label>
+                </div>
+
+                <div class="form-section">
+                    <h3>Paiement</h3>
+                    <p>💳 Paiement à la livraison (Cash on Delivery)</p>
+                </div>
+
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span>Total :</span>
+                        <span id="checkoutTotal">0 MAD</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-large">Confirmer la commande</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h4>À propos</h4>
+                <p>Seconde Vie Fashion donne une nouvelle vie aux vêtements de qualité en les rendant accessibles à tous.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 contact@secondevie.com</p>
+                <p>📱 +212 6 XX XXX XXX</p>
+                <p><a href="https://wa.me/212600000000" target="_blank">💬 WhatsApp</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Horaires</h4>
+                <p>Lun - Sam : 09:00 - 18:00</p>
+                <p>Dimanche : 10:00 - 16:00</p>
+            </div>
+            <div class="footer-section">
+                <h4>Suivi des commandes</h4>
+                <button class="btn btn-secondary" onclick="toggleAuth()">Mes commandes</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Seconde Vie Fashion. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>
