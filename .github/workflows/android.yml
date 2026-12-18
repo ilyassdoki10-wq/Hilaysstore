@@ -1,0 +1,65 @@
+name: Application Android (APK)
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - 'mobile/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Installer Capacitor
+        run: npm ci
+
+      - name: Adresse de la boutique (variable SERVER_URL du dépôt)
+        if: ${{ vars.SERVER_URL != '' }}
+        env:
+          SERVER_URL: ${{ vars.SERVER_URL }}
+        run: node -e 'require("fs").writeFileSync("www/config.js", "window.BOUTIQUE_URL = " + JSON.stringify(process.env.SERVER_URL) + ";\n")'
+
+      - name: Synchroniser le projet Android
+        run: npx cap sync android
+
+      - name: Construire l'APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../SecondeVieFashion.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SecondeVieFashion-apk
+          path: mobile/SecondeVieFashion.apk
+
+      - name: Publier l'APK (lien de téléchargement direct)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="apk-${GITHUB_REF_NAME//\//-}"
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" SecondeVieFashion.apk \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "Seconde Vie Fashion – APK (${GITHUB_REF_NAME})" \
+            --notes "APK Android construit automatiquement depuis la branche ${GITHUB_REF_NAME} (${GITHUB_SHA::7})."

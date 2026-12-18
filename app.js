@@ -8,7 +8,7 @@ const bodyParser = require('body-parser');
 const fs = require('fs');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Créer dossier uploads s'il n'existe pas
 if (!fs.existsSync('uploads')) fs.mkdirSync('uploads');
@@ -20,7 +20,7 @@ app.use(express.static('public'));
 app.use('/uploads', express.static('uploads'));
 
 app.use(session({
-  secret: 'seconde-vie-fashion-secret-key',
+  secret: process.env.SESSION_SECRET || 'seconde-vie-fashion-secret-key',
   resave: false,
   saveUninitialized: true
 }));
