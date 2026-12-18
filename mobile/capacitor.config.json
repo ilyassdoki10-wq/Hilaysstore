@@ -1,0 +1,9 @@
+{
+  "appId": "com.hilaysstore.secondevie",
+  "appName": "Seconde Vie Fashion",
+  "webDir": "www",
+  "server": {
+    "allowNavigation": ["*"],
+    "cleartext": true
+  }
+}

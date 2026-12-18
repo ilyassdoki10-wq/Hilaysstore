@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Seconde Vie Fashion</string>
+    <string name="title_activity_main">Seconde Vie Fashion</string>
+    <string name="package_name">com.hilaysstore.secondevie</string>
+    <string name="custom_url_scheme">com.hilaysstore.secondevie</string>
+</resources>
