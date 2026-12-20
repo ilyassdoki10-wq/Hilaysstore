@@ -1,0 +1,19 @@
+# Mise en ligne de la boutique sur Render (offre gratuite).
+# Bouton : https://render.com/deploy?repo=https://github.com/ilyassdoki10-wq/Hilaysstore/tree/app-android
+services:
+  - type: web
+    name: seconde-vie-fashion
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: app-android
+    buildCommand: npm install --omit=dev
+    startCommand: node app.js
+    healthCheckPath: /api/products
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
